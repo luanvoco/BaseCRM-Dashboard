@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1280"/>
+<title>DAT Group × Base CRM — Slide 07 Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#0078C8;--navy:#003A6E;--navy-deep:#001F45;--navy-dark:#0D1B2E;
+  --orange:#F79320;--orange-light:#FEF0DC;
+  --blue-light:#D6E9F7;--slide-bg:#0D1B2E;
+  --slate:#4A6780;--slate-light:#8AA4BC;--white:#FFFFFF;
+  --green:#1D9E75;--green-light:#E1F5EE;
+  --red:#F05A4A;--red-light:#FCEBEB;
+  --sky:#5BC0F8;--mint:#9FE1CB;
+}
+html,body{width:1280px;height:720px;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;background:var(--navy-dark);}
+.slide{width:1280px;height:720px;display:flex;flex-direction:column;position:relative;}
+
+/* accent bar */
+.accent-bar{height:3px;width:100%;position:relative;flex-shrink:0;}
+.accent-bar::before{content:'';position:absolute;left:0;top:0;width:72%;height:100%;background:var(--blue);}
+.accent-bar::after{content:'';position:absolute;left:72%;top:0;right:0;height:100%;background:var(--orange);}
+
+/* header */
+.header{background:var(--navy-deep);padding:14px 48px 12px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-ring{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--white);}
+.logo-name{font-size:16px;font-weight:800;color:var(--white);letter-spacing:.12em;}
+.header-divider{width:1px;height:22px;background:rgba(255,255,255,.12);}
+.header-sub{font-size:10px;color:var(--slate-light);}
+.header-tag{font-size:9px;color:var(--slate-light);letter-spacing:.1em;}
+.eyebrow{font-size:8px;font-weight:700;color:var(--orange);letter-spacing:.18em;margin-bottom:4px;}
+.slide-title{font-size:19px;font-weight:800;color:var(--white);line-height:1.2;}
+.slide-title span{color:var(--sky);}
+
+/* body */
+.body{flex:1;display:flex;gap:0;overflow:hidden;}
+
+/* sidebar */
+.sidebar{width:200px;background:rgba(255,255,255,.03);border-right:0.5px solid rgba(255,255,255,.07);display:flex;flex-direction:column;flex-shrink:0;}
+.sidebar-label{font-size:9px;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:.15em;padding:16px 16px 8px;}
+.tab-btn{display:flex;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;border:none;background:none;width:100%;text-align:left;border-right:2px solid transparent;transition:all .18s;}
+.tab-btn:hover{background:rgba(255,255,255,.04);}
+.tab-btn.active{background:rgba(0,120,200,.15);border-right-color:var(--blue);}
+.tab-icon{font-size:15px;flex-shrink:0;}
+.tab-info{}
+.tab-name{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);display:block;}
+.tab-btn.active .tab-name{color:var(--sky);}
+.tab-role{font-size:9px;color:rgba(255,255,255,.3);display:block;margin-top:1px;}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:0.5px solid rgba(255,255,255,.07);}
+.api-badge{background:rgba(0,120,200,.12);border:0.5px solid rgba(91,192,248,.2);border-radius:5px;padding:6px 8px;}
+.api-badge-title{font-size:8px;font-weight:700;color:var(--sky);margin-bottom:2px;}
+.api-badge-sub{font-size:7.5px;color:rgba(255,255,255,.3);line-height:1.4;}
+
+/* main panel */
+.main-panel{flex:1;display:flex;flex-direction:column;padding:14px 20px 10px;overflow:hidden;}
+.tab-content{display:none;flex:1;flex-direction:column;gap:10px;}
+.tab-content.active{display:flex;}
+
+/* stat cards row */
+.stats-row{display:flex;gap:8px;flex-shrink:0;}
+.stat-card{flex:1;background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;}
+.stat-card.accent-blue{border-color:rgba(0,120,200,.3);background:rgba(0,120,200,.1);}
+.stat-card.accent-orange{border-color:rgba(247,147,32,.3);background:rgba(247,147,32,.08);}
+.stat-card.accent-green{border-color:rgba(29,158,117,.3);background:rgba(29,158,117,.08);}
+.stat-card.accent-sky{border-color:rgba(91,192,248,.25);background:rgba(91,192,248,.07);}
+.stat-label{font-size:9px;color:var(--slate-light);margin-bottom:4px;}
+.stat-value{font-size:22px;font-weight:800;color:var(--white);line-height:1;}
+.stat-card.accent-blue .stat-value{color:var(--sky);}
+.stat-card.accent-orange .stat-value{color:var(--orange);}
+.stat-card.accent-green .stat-value{color:var(--mint);}
+.stat-trend{font-size:9px;margin-top:4px;}
+.up{color:var(--mint);}
+.down{color:var(--red);}
+.neutral{color:var(--slate-light);}
+
+/* charts row */
+.charts-row{flex:1;display:flex;gap:8px;overflow:hidden;}
+.chart-card{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;}
+.chart-title{font-size:10px;font-weight:700;color:var(--white);margin-bottom:8px;flex-shrink:0;}
+.chart-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+
+/* bar chart */
+.bar-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-name{font-size:8px;color:var(--slate-light);width:44px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;background:rgba(255,255,255,.05);border-radius:2px;height:11px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2px;transition:width .4s ease;}
+.bar-val{font-size:8px;color:var(--white);width:32px;flex-shrink:0;}
+
+/* funnel */
+.funnel-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.funnel-row:last-child{margin-bottom:0;}
+.funnel-bar{border-radius:3px;height:13px;display:flex;align-items:center;padding:0 6px;transition:width .4s ease;}
+.funnel-label{font-size:7.5px;color:rgba(255,255,255,.85);white-space:nowrap;}
+.funnel-val{font-size:8px;color:var(--sky);width:32px;flex-shrink:0;}
+
+/* donut placeholder */
+.donut-wrap{display:flex;align-items:center;gap:12px;flex:1;}
+.donut-svg{flex-shrink:0;}
+.donut-legend{display:flex;flex-direction:column;gap:5px;flex:1;}
+.legend-row{display:flex;align-items:center;gap:6px;}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.legend-label{font-size:8px;color:var(--slate-light);flex:1;}
+.legend-val{font-size:8.5px;font-weight:700;color:var(--white);}
+
+/* list items */
+.list-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid rgba(255,255,255,.05);}
+.list-item:last-child{border-bottom:none;}
+.list-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.list-title{font-size:9px;font-weight:600;color:var(--white);margin-bottom:1px;}
+.list-sub{font-size:8px;color:var(--slate-light);line-height:1.4;}
+.badge{display:inline-block;padding:1px 6px;border-radius:20px;font-size:7.5px;font-weight:700;}
+.badge-red{background:rgba(240,90,74,.15);color:#F09595;}
+.badge-green{background:rgba(29,158,117,.15);color:var(--mint);}
+.badge-orange{background:rgba(247,147,32,.15);color:var(--orange);}
+.badge-blue{background:rgba(0,120,200,.2);color:var(--sky);}
+
+/* insight strip */
+.insight{background:rgba(247,147,32,.08);border:0.5px solid rgba(247,147,32,.2);border-left:2.5px solid var(--orange);border-radius:0 6px 6px 0;padding:6px 10px;flex-shrink:0;}
+.insight-label{font-size:7.5px;font-weight:700;color:var(--orange);margin-bottom:1px;}
+.insight-text{font-size:9px;color:rgba(255,255,255,.75);}
+
+/* call stats grid */
+.call-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;}
+.call-box{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.08);border-radius:7px;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;}
+.call-box-val{font-size:20px;font-weight:800;color:var(--white);line-height:1;}
+.call-box-label{font-size:8px;color:var(--slate-light);margin-top:2px;}
+.call-box.highlight-green .call-box-val{color:var(--mint);}
+.call-box.highlight-orange .call-box-val{color:var(--orange);}
+.call-box.highlight-sky .call-box-val{color:var(--sky);}
+.call-box.highlight-red .call-box-val{color:var(--red);}
+
+/* pipeline stage row */
+.stage-row{display:flex;align-items:center;gap:0;margin-bottom:4px;}
+.stage-box{height:28px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font-size:8px;font-weight:700;color:var(--white);white-space:nowrap;transition:width .4s;}
+.stage-arrow{font-size:9px;color:rgba(255,255,255,.2);margin:0 2px;}
+.stage-val{font-size:9px;font-weight:700;width:38px;flex-shrink:0;}
+
+/* footer */
+.footer{background:rgba(0,0,0,.25);padding:8px 48px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-top:0.5px solid rgba(255,255,255,.06);}
+.footer-left{font-size:8px;color:rgba(255,255,255,.25);font-style:italic;}
+.footer-right{display:flex;align-items:center;gap:6px;}
+.page-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);}
+.page-num{font-size:9px;font-weight:800;color:var(--white);}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="accent-bar"></div>
+
+  <!-- header -->
+  <div class="header">
+    <div>
+      <div class="logo-wrap" style="margin-bottom:6px;">
+        <div class="logo-ring"><div class="logo-dot"></div></div>
+        <span class="logo-name">DAT</span>
+        <div class="header-divider"></div>
+        <span class="header-sub">Đề xuất hợp tác Base CRM</span>
+      </div>
+      <div class="eyebrow">PHÂN HỆ 04 / 05  ·  ĐO LƯỜNG & BÁO CÁO</div>
+      <div class="slide-title">Từ cảm tính sang <span>quyết định dựa trên dữ liệu thời gian thực</span></div>
+    </div>
+    <span class="header-tag">BUỔI GẶP #3 · QUYẾT ĐỊNH</span>
+  </div>
+
+  <!-- body -->
+  <div class="body">
+
+    <!-- sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-label">DASHBOARD THEO CẤP</div>
+
+      <button class="tab-btn active" onclick="switchTab('marketing',this)">
+        <span class="tab-icon">📊</span>
+        <div class="tab-info">
+          <span class="tab-name">Marketing</span>
+          <span class="tab-role">Marketing Manager</span>
+        </div>
+      </button>
+      <button class="tab-btn" onclick="switchTab('telesale',this)">
+        <span class="tab-icon">🎧</span>
+        <div class="tab-info">
+          <span class="tab-name">Telesale</span>
+          <span class="tab-role">Telesale Manager</span>
+        </div>
+      </button>
+      <button class="tab-btn" onclick="switchTab('sales',this)">
+        <span class="tab-icon">🏆</span>
+        <div class="tab-info">
+          <span class="tab-name">Sales Pipeline</span>
+          <span class="tab-role">Sales Manager · BU Head</span>
+        </div>
+      </button>
+      <button class="tab-btn" onclick="switchTab('bod',this)">
+        <span class="tab-icon">👔</span>
+        <div class="tab-info">
+          <span class="tab-name">BOD · KPI</span>
+          <span class="tab-role">Ban lãnh đạo · C-level</span>
+        </div>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="api-badge">
+          <div class="api-badge-title">Open API</div>
+          <div class="api-badge-sub">Tự động rút dữ liệu về Data Warehouse phục vụ phân tích chuyên sâu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- main panel -->
+    <div class="main-panel">
+
+      <!-- ── MARKETING ── -->
+      <div class="tab-content active" id="tab-marketing">
+        <div class="stats-row">
+          <div class="stat-card accent-blue">
+            <div class="stat-label">Tổng lead tháng này</div>
+            <div class="stat-value">5.284</div>
+            <div class="stat-trend up">↑ 12% so tháng trước</div>
+          </div>
+          <div class="stat-card accent-orange">
+            <div class="stat-label">Cost per Lead (TB)</div>
+            <div class="stat-value">142k</div>
+            <div class="stat-trend up">↓ 8% tối ưu chi phí</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-label">Tỷ lệ Lead → Cơ hội</div>
+            <div class="stat-value">18.4%</div>
+            <div class="stat-trend up">↑ 2.1% vs tháng trước</div>
+          </div>
+          <div class="stat-card accent-sky">
+            <div class="stat-label">Doanh thu từ lead online</div>
+            <div class="stat-value">31.6 tỷ</div>
+            <div class="stat-trend neutral">Tháng 6/2025</div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card" style="flex:1.4;">
+            <div class="chart-title">Lead theo kênh marketing</div>
+            <div class="chart-body">
+              <div class="bar-row">
+                <div class="bar-name">Facebook</div>
+                <div class="bar-track"><div class="bar-fill" style="width:78%;background:#1877F2;"></div></div>
+                <div class="bar-val">1.890</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Google</div>
+                <div class="bar-track"><div class="bar-fill" style="width:58%;background:#4285F4;"></div></div>
+                <div class="bar-val">1.420</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">TikTok</div>
+                <div class="bar-track"><div class="bar-fill" style="width:41%;background:#FF0050;"></div></div>
+                <div class="bar-val">1.005</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Website</div>
+                <div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--sky);"></div></div>
+                <div class="bar-val">580</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Event</div>
+                <div class="bar-track"><div class="bar-fill" style="width:16%;background:var(--orange);"></div></div>
+                <div class="bar-val">389</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Chi phí / Lead theo kênh</div>
+            <div class="chart-body">
+              <div class="bar-row">
+                <div class="bar-name">TikTok</div>
+                <div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--mint);"></div></div>
+                <div class="bar-val" style="color:var(--mint);">98k</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Facebook</div>
+                <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--sky);"></div></div>
+                <div class="bar-val">128k</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Google</div>
+                <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--orange);"></div></div>
+                <div class="bar-val">162k</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Website</div>
+                <div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--red);"></div></div>
+                <div class="bar-val" style="color:var(--red);">190k</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">Event</div>
+                <div class="bar-track"><div class="bar-fill" style="width:96%;background:#A32D2D;"></div></div>
+                <div class="bar-val" style="color:#F09595;">223k</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Tỷ lệ Lead → Doanh thu theo kênh</div>
+            <div class="donut-wrap" style="flex:1;flex-direction:column;justify-content:center;gap:5px;">
+              <div class="list-item" style="padding:5px 0;">
+                <div class="list-dot" style="background:var(--mint);"></div>
+                <div style="flex:1;"><div class="list-title" style="font-size:9px;">TikTok</div></div>
+                <div class="badge badge-green">Tỷ lệ cao nhất · 4.2%</div>
+              </div>
+              <div class="list-item" style="padding:5px 0;">
+                <div class="list-dot" style="background:var(--sky);"></div>
+                <div style="flex:1;"><div class="list-title" style="font-size:9px;">Facebook</div></div>
+                <div class="badge badge-blue">3.8%</div>
+              </div>
+              <div class="list-item" style="padding:5px 0;">
+                <div class="list-dot" style="background:var(--orange);"></div>
+                <div style="flex:1;"><div class="list-title" style="font-size:9px;">Google</div></div>
+                <div class="badge badge-orange">3.1%</div>
+              </div>
+              <div class="list-item" style="padding:5px 0;">
+                <div class="list-dot" style="background:var(--red);"></div>
+                <div style="flex:1;"><div class="list-title" style="font-size:9px;">Website / Event</div></div>
+                <div class="badge badge-red">1.4%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Insight chính</div>
+          <div class="insight-text">TikTok có CPL thấp nhất (98k) và tỷ lệ convert cao nhất (4.2%) — cần tăng ngân sách TikTok và giảm Event. Marketing biết kênh nào sinh doanh thu, không chỉ đếm lead.</div>
+        </div>
+      </div>
+
+      <!-- ── TELESALE ── -->
+      <div class="tab-content" id="tab-telesale">
+        <div class="stats-row">
+          <div class="stat-card accent-blue">
+            <div class="stat-label">Tổng cuộc gọi hôm nay</div>
+            <div class="stat-value">284</div>
+            <div class="stat-trend up">↑ 18% vs hôm qua</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-label">Tỷ lệ bắt máy</div>
+            <div class="stat-value">67%</div>
+            <div class="stat-trend up">↑ 4% vs tuần trước</div>
+          </div>
+          <div class="stat-card accent-orange">
+            <div class="stat-label">TB thời gian đàm thoại</div>
+            <div class="stat-value">3:42</div>
+            <div class="stat-trend neutral">Phút / cuộc gọi</div>
+          </div>
+          <div class="stat-card" style="background:rgba(240,90,74,.1);border-color:rgba(240,90,74,.25);">
+            <div class="stat-label">Tin nhắn chưa trả lời</div>
+            <div class="stat-value" style="color:var(--red);">23</div>
+            <div class="stat-trend down">Zalo + Facebook</div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card" style="flex:1.2;">
+            <div class="chart-title">Trạng thái cuộc gọi hôm nay</div>
+            <div class="chart-body" style="gap:6px;justify-content:center;">
+              <div class="call-grid">
+                <div class="call-box highlight-green">
+                  <div class="call-box-val">67%</div>
+                  <div class="call-box-label">Bắt máy thành công</div>
+                </div>
+                <div class="call-box highlight-red">
+                  <div class="call-box-val">18%</div>
+                  <div class="call-box-label">Không nghe máy</div>
+                </div>
+                <div class="call-box">
+                  <div class="call-box-val" style="font-size:16px;">9%</div>
+                  <div class="call-box-label">Máy bận</div>
+                </div>
+                <div class="call-box">
+                  <div class="call-box-val" style="font-size:16px;">6%</div>
+                  <div class="call-box-label">Thuê bao / Không tồn tại</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1.3;">
+            <div class="chart-title">Hiệu suất telesale theo ngày (tuần này)</div>
+            <div class="chart-body" style="flex-direction:row;align-items:flex-end;gap:6px;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="font-size:8px;color:var(--sky);font-weight:700;">58</div>
+                <div style="width:100%;background:var(--sky);border-radius:3px 3px 0 0;height:68px;"></div>
+                <div style="font-size:7.5px;color:var(--slate-light);">T2</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="font-size:8px;color:var(--sky);font-weight:700;">47</div>
+                <div style="width:100%;background:var(--blue);border-radius:3px 3px 0 0;height:55px;"></div>
+                <div style="font-size:7.5px;color:var(--slate-light);">T3</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="font-size:8px;color:var(--sky);font-weight:700;">63</div>
+                <div style="width:100%;background:var(--sky);border-radius:3px 3px 0 0;height:74px;"></div>
+                <div style="font-size:7.5px;color:var(--slate-light);">T4</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="font-size:8px;color:var(--orange);font-weight:700;">71</div>
+                <div style="width:100%;background:var(--orange);border-radius:3px 3px 0 0;height:83px;"></div>
+                <div style="font-size:7.5px;color:var(--slate-light);">T5</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <div style="font-size:8px;color:var(--mint);font-weight:700;">45</div>
+                <div style="width:100%;background:rgba(255,255,255,.1);border-radius:3px 3px 0 0;height:52px;border:1px dashed rgba(255,255,255,.2);"></div>
+                <div style="font-size:7.5px;color:var(--slate-light);">Hôm nay</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Tốc độ xử lý lead & Tương tác chat</div>
+            <div class="chart-body" style="gap:6px;justify-content:center;">
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--mint);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">TB xử lý lead: 2.4 giờ</div>
+                  <div class="list-sub">Từ khi đổ về pool → telesale qualify thành công</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--sky);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">Zalo OA: 142 hội thoại hôm nay</div>
+                  <div class="list-sub">Thời gian phản hồi TB: 4 phút 20 giây</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:#1877F2;margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">Facebook: 89 hội thoại</div>
+                  <div class="list-sub">Thời gian phản hồi TB: 6 phút 12 giây</div>
+                </div>
+              </div>
+              <div class="list-item" style="border-bottom:none;">
+                <div class="list-dot" style="background:var(--red);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">23 tin nhắn chưa phản hồi <span class="badge badge-red">Cần xử lý</span></div>
+                  <div class="list-sub">Quá 2 giờ chưa có phản hồi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Insight chính</div>
+          <div class="insight-text">Đo được năng suất từng telesale theo thời gian thực — không phỏng đoán. Lead được xử lý trong 2.4h vs SLA 4h, đang tốt. 23 tin nhắn chưa phản hồi cần ưu tiên xử lý ngay.</div>
+        </div>
+      </div>
+
+      <!-- ── SALES PIPELINE ── -->
+      <div class="tab-content" id="tab-sales">
+        <div class="stats-row">
+          <div class="stat-card accent-orange">
+            <div class="stat-label">Forecast tháng tới</div>
+            <div class="stat-value">48.2 tỷ</div>
+            <div class="stat-trend neutral">Dựa trên deal đang xử lý</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-label">Tỷ lệ chốt đơn (tháng)</div>
+            <div class="stat-value">23.4%</div>
+            <div class="stat-trend up">↑ 4.2% vs Q2</div>
+          </div>
+          <div class="stat-card accent-blue">
+            <div class="stat-label">Deal đang xử lý</div>
+            <div class="stat-value">318</div>
+            <div class="stat-trend neutral">Trên 4 BU</div>
+          </div>
+          <div class="stat-card" style="background:rgba(240,90,74,.1);border-color:rgba(240,90,74,.25);">
+            <div class="stat-label">Deal thua tháng này</div>
+            <div class="stat-value" style="color:var(--red);">47</div>
+            <div class="stat-trend down">↑ 6 so tháng trước</div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card" style="flex:1.4;">
+            <div class="chart-title">Phễu chuyển đổi — Energy (Solar)</div>
+            <div class="chart-body" style="justify-content:space-between;">
+              <div class="funnel-row">
+                <div class="funnel-bar" style="width:100%;background:var(--blue);"><span class="funnel-label">Tiếp nhận</span></div>
+                <div class="funnel-val">1.420</div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-bar" style="width:82%;background:#1B5FA0;"><span class="funnel-label">Liên hệ & Tư vấn</span></div>
+                <div class="funnel-val">712</div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-bar" style="width:58%;background:#235A95;"><span class="funnel-label">Khảo sát thực địa</span></div>
+                <div class="funnel-val">320</div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-bar" style="width:38%;background:#2A5585;"><span class="funnel-label">Báo giá</span></div>
+                <div class="funnel-val" style="color:var(--orange);">185</div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-bar" style="width:20%;background:var(--orange);"><span class="funnel-label" style="font-weight:700;">Chốt đơn</span></div>
+                <div class="funnel-val" style="color:var(--orange);font-weight:700;">62</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Điểm nghẽn — Tỷ lệ drop theo BU</div>
+            <div class="chart-body" style="justify-content:center;gap:6px;">
+              <div class="bar-row">
+                <div class="bar-name" style="width:58px;">Solar</div>
+                <div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--orange);"></div></div>
+                <div class="bar-val" style="color:var(--orange);">44%</div>
+              </div>
+              <div style="font-size:7.5px;color:var(--slate-light);padding-left:64px;margin-top:-3px;margin-bottom:3px;">Nghẽn tại: Báo giá → Chốt đơn</div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:58px;">Automation</div>
+                <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--sky);"></div></div>
+                <div class="bar-val">31%</div>
+              </div>
+              <div style="font-size:7.5px;color:var(--slate-light);padding-left:64px;margin-top:-3px;margin-bottom:3px;">Nghẽn tại: Tư vấn → Khảo sát</div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:58px;">Elevator</div>
+                <div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--mint);"></div></div>
+                <div class="bar-val">28%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:58px;">IDC / EPC</div>
+                <div class="bar-track"><div class="bar-fill" style="width:19%;background:rgba(255,255,255,.3);"></div></div>
+                <div class="bar-val">19%</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Lost Reason Analysis</div>
+            <div class="chart-body" style="gap:0;">
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--red);margin-top:5px;"></div>
+                <div style="flex:1;"><div class="list-title">Giá cao hơn đối thủ</div></div>
+                <div class="badge badge-red">38%</div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--orange);margin-top:5px;"></div>
+                <div style="flex:1;"><div class="list-title">Khách chưa có ngân sách</div></div>
+                <div class="badge badge-orange">24%</div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--sky);margin-top:5px;"></div>
+                <div style="flex:1;"><div class="list-title">Sai đối tượng / nhu cầu</div></div>
+                <div class="badge badge-blue">19%</div>
+              </div>
+              <div class="list-item" style="border-bottom:none;">
+                <div class="list-dot" style="background:var(--slate-light);margin-top:5px;"></div>
+                <div style="flex:1;"><div class="list-title">Khác (chậm follow-up...)</div></div>
+                <div class="badge" style="background:rgba(255,255,255,.07);color:var(--slate-light);">19%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Insight chính</div>
+          <div class="insight-text">Biết doanh thu tháng tới (48.2 tỷ) trước khi tháng bắt đầu. Solar đang nghẽn tại bước Báo giá — cần review lại chiến lược pricing. 38% thua vì giá → cần tăng cường USP.</div>
+        </div>
+      </div>
+
+      <!-- ── BOD ── -->
+      <div class="tab-content" id="tab-bod">
+        <div class="stats-row">
+          <div class="stat-card accent-orange">
+            <div class="stat-label">Doanh thu Q2/2025</div>
+            <div class="stat-value">186 tỷ</div>
+            <div class="stat-trend up">↑ 22% vs Q2/2024</div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-label">Tỷ lệ đạt KPI (toàn đội)</div>
+            <div class="stat-value">78%</div>
+            <div class="stat-trend up">↑ 11% vs Q1</div>
+          </div>
+          <div class="stat-card accent-blue">
+            <div class="stat-label">Hoa hồng đã tính tháng 6</div>
+            <div class="stat-value">4.2 tỷ</div>
+            <div class="stat-trend neutral">Từ dữ liệu CRM tự động</div>
+          </div>
+          <div class="stat-card accent-sky">
+            <div class="stat-label">Độ phủ dữ liệu CRM</div>
+            <div class="stat-value">94%</div>
+            <div class="stat-trend up">↑ 31% sau triển khai</div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card" style="flex:1.3;">
+            <div class="chart-title">Doanh thu theo BU — 6 tháng đầu 2025</div>
+            <div class="chart-body" style="justify-content:space-between;gap:4px;">
+              <div class="bar-row">
+                <div class="bar-name" style="width:52px;">Energy</div>
+                <div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--orange);"></div></div>
+                <div class="bar-val" style="color:var(--orange);">82 tỷ</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:52px;">Automation</div>
+                <div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--sky);"></div></div>
+                <div class="bar-val">54 tỷ</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:52px;">Elevator</div>
+                <div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--mint);"></div></div>
+                <div class="bar-val">39 tỷ</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name" style="width:52px;">IDC/EPC</div>
+                <div class="bar-track"><div class="bar-fill" style="width:12%;background:rgba(255,255,255,.3);"></div></div>
+                <div class="bar-val">11 tỷ</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1.2;">
+            <div class="chart-title">KPI Sales — Top & Bottom performers</div>
+            <div class="chart-body" style="gap:5px;justify-content:center;">
+              <div style="font-size:8px;color:var(--mint);font-weight:700;margin-bottom:2px;">TOP 3</div>
+              <div class="list-item" style="padding:4px 0;">
+                <div style="width:18px;height:18px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;">1</div>
+                <div style="flex:1;"><span class="list-title">Nguyễn Minh Tuấn</span></div>
+                <div class="badge badge-green">142% KPI</div>
+              </div>
+              <div class="list-item" style="padding:4px 0;">
+                <div style="width:18px;height:18px;border-radius:50%;background:var(--slate-light);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;">2</div>
+                <div style="flex:1;"><span class="list-title">Trần Thị Hương</span></div>
+                <div class="badge badge-green">128% KPI</div>
+              </div>
+              <div class="list-item">
+                <div style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;">3</div>
+                <div style="flex:1;"><span class="list-title">Lê Văn Đức</span></div>
+                <div class="badge badge-blue">115% KPI</div>
+              </div>
+              <div style="height:0.5px;background:rgba(255,255,255,.07);margin:2px 0;"></div>
+              <div style="font-size:8px;color:var(--red);font-weight:700;margin-bottom:2px;">CẦN CHÚ Ý</div>
+              <div class="list-item" style="border-bottom:none;padding:4px 0;">
+                <div style="width:18px;height:18px;border-radius:50%;background:rgba(240,90,74,.2);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--red);flex-shrink:0;">!</div>
+                <div style="flex:1;"><span class="list-title">Phạm Anh Khoa</span></div>
+                <div class="badge badge-red">58% KPI</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-card" style="flex:1;">
+            <div class="chart-title">Bảo mật & Quản trị dữ liệu</div>
+            <div class="chart-body" style="gap:6px;justify-content:center;">
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--mint);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">KPI & hoa hồng tự động từ CRM</div>
+                  <div class="list-sub">Không cần tổng hợp Excel thủ công cuối tháng</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--sky);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">Manager tự thiết lập dashboard</div>
+                  <div class="list-sub">Biểu đồ cột · đường tròn · xu hướng theo nhu cầu</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-dot" style="background:var(--orange);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">Chặn xuất Excel · Phân quyền sâu</div>
+                  <div class="list-sub">Bảo vệ tài sản dữ liệu toàn tập đoàn</div>
+                </div>
+              </div>
+              <div class="list-item" style="border-bottom:none;">
+                <div class="list-dot" style="background:var(--mint);margin-top:5px;"></div>
+                <div>
+                  <div class="list-title">Open API → Data Warehouse BOD</div>
+                  <div class="list-sub">Tự động rút dữ liệu định kỳ, phân tích chuyên sâu</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Insight chính</div>
+          <div class="insight-text">BOD thấy toàn cảnh tập đoàn không phụ thuộc báo cáo thủ công. KPI và hoa hồng tính tự động từ CRM — thúc đẩy toàn bộ đội ngũ cập nhật dữ liệu chính xác hơn.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <span class="footer-left">Bảo mật · Chỉ dành cho Ban Lãnh Đạo DAT Group</span>
+    <div class="footer-right">
+      <div class="page-dot"></div>
+      <span class="page-num">07 / 12</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
